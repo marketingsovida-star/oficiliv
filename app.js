@@ -8,7 +8,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 
 function sticky(){let r=$('#kits').getBoundingClientRect();$('aside').hidden=$('#topo').getBoundingClientRect().bottom>65||r.top<innerHeight&&r.bottom>65||$('footer').getBoundingClientRect().top<innerHeight}
 addEventListener('scroll',sticky,{passive:true});addEventListener('resize',sticky);sticky()
-new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!reduced.matches)e.target.play().catch(()=>{});else e.target.pause()})).observe($('.kitintro video'))
 all('video[controls]').forEach(v=>v.onplay=()=>all('video[controls]').forEach(w=>{if(v!==w)w.pause()}))
 
 const header=$('header')
