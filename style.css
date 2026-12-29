@@ -579,3 +579,108 @@ dialog{width:min(90%,420px);border:none;border-radius:20px;padding:34px;backgrou
  #rotina .wrap>p{font-size:.94rem}
  #rotina .gallery figure{flex-basis:100%}
 }
+/* Atendimento e dúvidas */
+:is(#ajuda,#duvidas,#prescritores,#fim,footer) .wrap{width:min(90%,1190px)}
+#ajuda{background:linear-gradient(#f6e6df,#fffaf4);padding:clamp(42px,5vw,78px) 0}
+#ajuda .split{gap:24px;align-items:stretch}
+#ajuda .split article{padding:clamp(26px,3.2vw,48px);border:1px solid #67354a21;background:#fffdf9;border-radius:25px;box-shadow:0 15px 32px -23px #60284440;display:flex;flex-direction:column;align-items:start}
+#ajuda .split article+article{background:linear-gradient(125deg,#f8e7df,#f0d5d1)}
+.help-label{display:flex;align-items:center;gap:13px;font:600 .76rem Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#793c56}
+.help-label span{display:grid;place-items:center;background:#f7e6de;border:1px solid #efd7ce;width:48px;height:48px;border-radius:50%}
+#ajuda article+article span{background:#fff9f2}
+.help-label svg{width:25px}
+#ajuda h2{font-size:clamp(1.65rem,2.42vw,2.27rem);line-height:1.16;letter-spacing:-.05em;margin:22px 0 14px}
+#ajuda h2 em{display:block}
+#ajuda p,#fim p{font-size:1.075rem;color:#644453;line-height:1.55;text-wrap:pretty;margin:0 0 26px}
+#ajuda .btn{margin-top:auto;gap:10px}
+#ajuda .btn svg{width:21px}
+#duvidas{background:#fffaf4;padding:0 0 clamp(48px,6vw,92px)}
+#duvidas .wrap{border-top:1px solid var(--line);padding-top:clamp(42px,5vw,78px);grid-template-columns:30% 64%;gap:6%}
+#duvidas h2,#fim h2{font-size:clamp(2.2rem,3.6vw,3.38rem);line-height:1.1;letter-spacing:-.05em;margin:0 0 24px}
+#duvidas h2 em{display:block}
+.topics:not([hidden]){display:flex;flex-direction:column;align-items:start;gap:7px}
+.topics button{background:transparent;border:1px solid transparent;color:#664654;min-height:48px;padding:10px 21px;font-size:.99rem;border-radius:50px}
+.topics button:hover{background:#f4e5de;transform:none}
+.topics button[aria-pressed=true]{background:var(--w);color:white}
+.faqlist{border-radius:23px;background:#fffefd;border:1px solid #67354a21;padding:0 clamp(18px,2.25vw,34px);box-shadow:0 16px 35px -26px #59233640}
+#duvidas details{border:0}
+#duvidas details:not([hidden])~details{border-top:1px solid #68284722}
+#duvidas summary{padding:16px 0;gap:18px;line-height:1.4;color:#462438;font-size:clamp(1rem,1.28vw,1.13rem)}
+#duvidas summary:after,#prescritores summary:after{display:grid;place-items:center;flex:none;border-radius:50%;width:33px;height:33px;background:#f9ebe5;color:#733953;font:400 1.35rem/1 Inter,sans-serif}
+#duvidas details[open] summary:after,#duvidas summary:hover:after{color:white;background:var(--w)}
+#duvidas details p{font-size:1.02rem;line-height:1.6;color:#674c58;margin:0 5% 23px 0}
+#prescritores{background:radial-gradient(ellipse at left,#723d56,#42192e);padding:0}
+#prescritores details{border:0}
+#prescritores summary{padding:37px 0;font-size:clamp(1.45rem,2.7vw,2.45rem);line-height:1.2;letter-spacing:-.04em;gap:22px}
+#prescritores summary svg{width:60px;flex:none;border:1px solid #fff4;border-radius:50%;padding:13px;color:#f5d5c9}
+#prescritores summary small{display:block;text-transform:uppercase;letter-spacing:.17em;font:600 .75rem Inter,sans-serif;color:#f8d3ca;margin-bottom:8px}
+#prescritores summary:after{width:42px;height:42px}
+#prescritores details[open]{padding-bottom:46px}
+#prescritores details[open] summary{border-bottom:1px solid #fff3;margin-bottom:26px}
+#prescritores p{font-size:1rem;line-height:1.65;color:#fff3ee;margin:9px 0}
+#prescritores h2,#prescritores h3{font:400 clamp(1.45rem,2.2vw,1.96rem)/1.2 Georgia,serif;letter-spacing:-.02em;color:#ffdfd6;margin:28px 0 14px}
+#prescritores .table{border-radius:16px;background:#fffaf5;color:#482338}
+#prescritores th{background:#efdbd4;color:#54253c}
+#prescritores td,#prescritores th{padding:14px 16px;line-height:1.45}
+#prescritores td:first-child{font-weight:600}
+#prescritores td:nth-child(3){white-space:nowrap}
+#prescritores .btn{margin-top:18px}
+/* Fechamento */
+#fim{background:linear-gradient(115deg,#f7e5dd,#fffaf4);padding:clamp(50px,5vw,82px) 0}
+#fim .wrap{grid-template-columns:50% 44%;gap:6%}
+#fim figure{height:auto;aspect-ratio:1.32;border-radius:26px;box-shadow:0 15px 32px -18px #47183250}
+#fim article{padding:0}
+#fim h2{font-size:clamp(2.12rem,3.25vw,3.18rem);text-wrap:balance;margin-bottom:19px}
+#fim h2 em{display:block}
+#fim p{max-width:420px}
+footer.dark{background:linear-gradient(125deg,#461e31,#30101f);color:#f8e8e4;padding:clamp(46px,5vw,74px) 0 30px}
+footer .foot{grid-template-columns:.72fr 1fr 1.25fr 1.4fr;gap:4%;font-size:.97rem;line-height:1.6}
+footer .foot img{width:105px;height:auto}
+footer .foot strong{font:600 .77rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c3be;display:block;margin-bottom:14px}
+footer .foot a{padding:3px 0}
+footer hr{border-color:#fff3;margin:30px 0 22px}
+footer p{font-size:.89rem;line-height:1.65;margin:0 0 13px;color:#ebd8dc}
+footer small{display:block;margin-top:22px;color:#e9bfbf;font-size:.86rem}
+@media(max-width:920px){
+ #ajuda .split{grid-template-columns:1fr 1fr;gap:16px}
+ #ajuda .split article{padding:26px 22px}
+ #duvidas .wrap,#fim .wrap{grid-template-columns:1fr;gap:24px;max-width:700px}
+ #duvidas h2,#fim article{text-align:center}
+ #duvidas h2 em{display:inline}
+ .topics:not([hidden]){flex-direction:row;flex-wrap:wrap;justify-content:center}
+ .topics button{border-color:#68344a26;font-size:.94rem;padding:10px 15px}
+ #prescritores .table{background:none;border-radius:0}
+ #prescritores :is(table,tbody,tr,td){display:block}
+ #prescritores thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #prescritores tbody{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ #prescritores tr{border-radius:15px;background:#fffaf5;padding:14px 18px}
+ #prescritores td{font-size:.95rem;padding:6px 0;border:0;white-space:normal}
+ #prescritores td:first-child{font-size:1.08rem;border-bottom:1px solid #5c304424;margin-bottom:5px}
+ #prescritores td:not(:first-child):before{content:attr(data-field) " · ";font-weight:600;color:#844861}
+ #fim figure{aspect-ratio:1.55}
+ #fim p{margin-inline:auto}
+ footer .foot{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media(max-width:680px){
+ #ajuda .split,#prescritores tbody{grid-template-columns:1fr}
+ #ajuda .wrap,#duvidas .wrap,#fim .wrap{max-width:510px}
+ #ajuda h2{font-size:clamp(1.45rem,6vw,1.8rem);margin-top:17px}
+ #ajuda p,#duvidas details p,#fim p{font-size:1rem}
+ #ajuda .btn{width:100%;padding-inline:12px}
+ #duvidas h2{font-size:clamp(1.85rem,7.8vw,2.4rem)}
+ .topics:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .topics button{padding:8px 4px;font-size:.88rem}
+ #duvidas summary{gap:12px}
+ #duvidas summary:after{width:28px;height:28px}
+ #prescritores summary{font-size:1.35rem;gap:12px;padding:28px 0}
+ #prescritores summary svg{width:40px;padding:8px}
+ #prescritores summary:after{width:33px;height:33px}
+ #fim figure{aspect-ratio:1.25;border-radius:20px}
+ #fim h2{font-size:clamp(1.9rem,7.5vw,2.24rem)}
+ footer .foot{grid-template-columns:1fr 1.4fr;gap:26px 14px;font-size:.9rem}
+ footer .foot img,footer .foot div:last-child{grid-column:1/-1}
+ footer .foot img{width:82px}
+ footer .foot strong{font-size:.69rem}
+ footer .foot a{padding:7px 0}
+}
+@media(max-width:370px){footer .foot{grid-template-columns:1fr}#prescritores summary svg{display:none}}

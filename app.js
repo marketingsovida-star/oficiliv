@@ -62,3 +62,15 @@ function pages(){
  gallery.onscroll=mark;mark()
 }
 pages();new ResizeObserver(pages).observe(gallery)
+const topics = document.querySelector('#duvidas .topics')
+topics.hidden = false
+topics.querySelectorAll('button').forEach((button,index) => {
+ button.addEventListener('click', () => {
+  const list=document.querySelector('.faqlist')
+  if(list.getBoundingClientRect().top<75) document.querySelector('#duvidas').scrollIntoView({behavior:'instant'})
+  topics.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+  document.querySelectorAll('.faqlist details').forEach(item => {
+   item.hidden = index !== 0 && Number(item.dataset.topic) !== index
+  })
+ })
+})
