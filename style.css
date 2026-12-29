@@ -260,3 +260,32 @@ dialog{width:min(90%,420px);border:none;border-radius:20px;padding:34px;backgrou
  #dia h2{font-size:clamp(1.75rem,5vw,2.35rem);margin-bottom:25px}
  #dia{padding:32px 0 54px}
 }
+
+.tabs{display:flex;flex-wrap:nowrap;gap:3px;padding:clamp(26px,3vw,46px) 0 0}
+
+.tabs a,.tabs a+a,.tabs a.current,.tabs a:hover{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px clamp(22px,2.2vw,36px);border:0;border-radius:100px;white-space:nowrap;transition:background .2s,color .2s}
+.tabs a svg{width:21px;height:21px;flex:none}
+.tabs a:hover{background:#eaddd9}
+.tabs a.current{background:var(--w);color:#fffaf5;box-shadow:0 3px 7px #46203025}
+.tabs a:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+.tabs .rail{display:flex;align-items:center;gap:3px;padding:5px;border-radius:100px;border:1px solid #64364924;background:#f6ede7;box-shadow:0 4px 10px #58213a06}
+@media(min-width:921px){
+ #dia{padding-top:clamp(44px,4.2vw,72px)}
+ #dia .wrap{width:min(92%,1320px)}
+ #dia .story{grid-template-columns:53% 42%;column-gap:5%}
+ #dia h2{margin-bottom:17px}
+}
+@media(min-width:921px) and (max-width:1240px){
+ #dia .story{grid-template-columns:52% 44%;column-gap:4%}
+ #dia article{font-size:1.05rem;line-height:1.45}
+ #dia article p{margin-bottom:11px}
+ #dia h2{margin-bottom:14px}
+ #dia .btn{margin-top:4px}
+}
+@media(max-width:600px){
+ .tabs a,.tabs a+a,.tabs a.current,.tabs a:hover{padding:9px 2.45vw;gap:5px;font-size:clamp(.78rem,3.5vw,.94rem);min-height:43px}
+ .tabs a svg{width:17px;height:17px}
+ .tabs .rail{gap:0;padding:4px}
+}
+@media(max-width:360px){.tabs a svg{display:none}}
+#dia{scroll-margin-top:clamp(79px,calc(60px + 3vw),106px)}
