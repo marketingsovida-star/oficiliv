@@ -49,18 +49,3 @@ function pages(){
  gallery.onscroll=mark;mark()
 }
 pages();new ResizeObserver(pages).observe(gallery)
-
-const dailyVideo=$('#dia video'), chapters=all('.chapters button')
-function highlightScene(){
-  chapters.forEach(btn=>btn.setAttribute('aria-current',String(Number(btn.dataset.start)===Math.min(9,Math.floor(dailyVideo.currentTime/3)*3))))
-}
-chapters.forEach(btn=>btn.addEventListener('click',async()=>{
-  dailyVideo.controls=true
-  dailyVideo.closest('.player').classList.add('started')
-  dailyVideo.currentTime=Number(btn.dataset.start)
-  try{await dailyVideo.play()}catch{dailyVideo.closest('.player').classList.remove('started');dailyVideo.controls=false}
-}))
-dailyVideo.addEventListener('timeupdate',highlightScene)
-dailyVideo.addEventListener('seeked',highlightScene)
-dailyVideo.addEventListener('emptied',highlightScene)
-highlightScene()
