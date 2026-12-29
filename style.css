@@ -289,3 +289,4 @@ dialog{width:min(90%,420px);border:none;border-radius:20px;padding:34px;backgrou
 }
 @media(max-width:360px){.tabs a svg{display:none}}
 #dia{scroll-margin-top:clamp(79px,calc(60px + 3vw),106px)}
+@media(min-width:921px) and (max-width:1090px){#dia h2{grid-column:1/-1;text-align:center;margin:0 auto 30px}#dia h2 em{display:inline}#dia .day{grid-row:2}#dia article{align-self:center}}
