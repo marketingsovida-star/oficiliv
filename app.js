@@ -19,11 +19,25 @@ pin();addEventListener('scroll',pin,{passive:true});addEventListener('resize',pi
 all('.player').forEach(box=>{
  const v=box.querySelector('video'),btn=box.querySelector('button')
  v.controls=false
- const start=async()=>{v.controls=true;box.classList.add('started');try{await v.play()}catch{box.classList.remove('started')}}
+ const start=async()=>{v.controls=true;box.classList.add('started');try{await v.play()}catch{if(v.paused){v.controls=false;box.classList.remove('started')}}}
  btn.onclick=start
  v.addEventListener('click',()=>{if(!v.controls)start()})
  v.onended=()=>{v.controls=false;box.classList.remove('started');v.load()}
- new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()}).observe(box)
+ if(box.closest('#formula')){
+  let entered=false
+  new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting){
+    entered=false
+    v.pause()
+   }else if(!entered && entry.intersectionRatio>=0.45){
+    entered=true
+    if(!reduced.matches && v.paused && !document.hidden){
+     v.muted=true
+     start()
+    }
+   }
+  },{threshold:[0,0.45]}).observe(box)
+ }else new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()}).observe(box)
 })
 all('.ingredients details').forEach(d=>d.ontoggle=()=>{if(d.open)all('.ingredients details').forEach(other=>{if(other!==d)other.open=false})})
 all('.tabs a').forEach(a=>a.onclick=()=>{all('.tabs a').forEach(n=>n.classList.remove('current'));a.classList.add('current')})
