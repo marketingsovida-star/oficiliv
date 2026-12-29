@@ -179,3 +179,8 @@ h2{font-size:2.1rem}.notice{font-size:.73rem;padding:5px 6px;line-height:17px}.s
 
 @media(max-width:355px){#topo small{font-size:.86rem}#topo small span{display:inline}#topo small{text-wrap:balance}}
 dialog{width:min(90%,420px);border:none;border-radius:20px;padding:34px;background:var(--ivory);color:var(--d);text-align:center}dialog::backdrop{background:#220b18a8}
+#topo article>p{max-width:49ch;margin:22px auto 0;line-height:1.5;font-size:clamp(1.1rem,1.28vw,1.24rem);text-wrap:balance}
+#topo .brandline{margin-bottom:clamp(20px,3vh,34px)}
+#topo .actions{margin-top:clamp(22px,3.4vh,36px)}
+#topo article>small{max-width:56ch;margin:18px auto 0;line-height:1.5;font-size:clamp(.9rem,1.08vw,1.02rem);text-wrap:balance}
+@media(max-width:920px){#topo article>p{font-size:1.125rem;margin-top:14px}#topo article>small{margin-top:14px;font-size:.9rem}#topo .actions{margin-top:18px}}
